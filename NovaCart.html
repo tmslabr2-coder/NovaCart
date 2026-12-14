@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaCart | Smart Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+}
+
+header {
+    background: #151d32;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #293653;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 55px 5%;
+    background: linear-gradient(120deg,#172554,#164e63);
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+.notice {
+    margin: 20px 5%;
+    padding: 14px;
+    border: 1px solid #d97706;
+    background: #422006;
+    color: #fde68a;
+    border-radius: 8px;
+}
+
+.container {
+    padding: 30px 5%;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #475569;
+    background: #0b1020;
+    color: white;
+    width: 100%;
+    margin: 10px 0;
+}
+
+button {
+    border: none;
+    padding: 11px 15px;
+    border-radius: 7px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0369a1;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.search {
+    max-width: 500px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 22px;
+}
+
+.filters button.active {
+    background: #0e7490;
+    outline: 2px solid #38bdf8;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 20px;
+}
+
+.product {
+    background: #151d32;
+    border: 1px solid #293653;
+    padding: 15px;
+    border-radius: 12px;
+    transition: .2s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+.product img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #293653;
+}
+
+.product h3 {
+    margin: 12px 0;
+}
+
+.category {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.price {
+    color: #38bdf8;
+    font-size: 20px;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.cart-box,.tracking,.payment {
+    background: #151d32;
+    border: 1px solid #293653;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #293653;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 7px 10px;
+    margin: 2px;
+}
+
+.total {
+    font-size: 25px;
+    color: #38bdf8;
+    margin: 20px 0;
+}
+
+.payment {
+    display: none;
+    text-align: center;
+}
+
+.payment img {
+    background: white;
+    padding: 10px;
+    width: 220px;
+    height: 220px;
+    margin: 15px auto;
+    display: block;
+}
+
+.tracking {
+    display: none;
+}
+
+.step {
+    padding: 13px;
+    margin: 10px 0;
+    border-left: 4px solid #475569;
+    background: #202b43;
+    border-radius: 5px;
+}
+
+.step.done {
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.status {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.order-card {
+    padding: 15px;
+    border: 1px solid #334155;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: #151d32;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #151d32;
+    color: #94a3b8;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {font-size: 29px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ NovaCart</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">Cart 🛒 (<span id="cartCount">0</span>)</a>
+        <a href="#tracking">Tracking</a>
+        <a href="#history">Orders</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to NovaCart</h1>
+    <p>Your virtual shopping destination. Shop smart, shop easy.</p>
+    <br>
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Start Shopping
+    </button>
+</section>
+
+<div class="notice">
+    ⚠SOFTWARE — All products, QR codes, payments and deliveries are virtual.
+     money is transferred.
+</div>
+
+<section class="container" id="products">
+    <h2>🛍 Explore Products</h2>
+
+    <input class="search" id="search"
+        placeholder="Search for products..."
+        oninput="renderProducts()">
+
+    <div class="filters" id="filters"></div>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section class="container" id="cart">
+    <h2>🛒 Shopping Cart</h2>
+
+    <div class="cart-box">
+        <div id="cartItems">Your cart is empty.</div>
+
+        <div class="total" id="total">Total: ₹0</div>
+
+        <p class="small">Maximum order limit: ₹3,50,000</p>
+
+        <br>
+
+        <input id="customerName" placeholder="Enter your name">
+        <input id="customerAddress" placeholder="Enter delivery address">
+
+        <button onclick="checkout()">Proceed to Payment</button>
+
+        <p id="cartMessage"></p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="payment" id="payment">
+        <h2>🔳 Virtual QR Payment</h2>
+
+        <h3 id="payAmount"></h3>
+        <p id="payOrder"></p>
+
+        <img id="qrImage" alt=" payment QR">
+
+        <p><b>QR — PAYMENT QR</b></p>
+
+        <p class="small">
+            Scan to read the order details.
+            This QR does not transfer money.
+        </p>
+
+        <br>
+
+        <button onclick="confirmPayment()">
+            Simulate Successful Payment
+        </button>
+
+        <br><br>
+
+        <button onclick="cancelPayment()" style="background:#b91c1c">
+            Cancel Order
+        </button>
+
+        <p id="paymentMessage"></p>
+    </div>
+</section>
+
+<section class="container" id="tracking">
+    <h2>📦 Virtual Order Tracking</h2>
+
+    <div class="tracking" id="trackingBox">
+        <h3 id="trackingTitle"></h3>
+        <p id="trackingId"></p>
+        <p class="status" id="currentStatus"></p>
+
+        <br>
+
+        <div id="steps"></div>
+
+        <br>
+
+        <button onclick="advanceTracking()" id="advanceBtn">
+            Advance Tracking
+        </button>
+
+        <p class="small">Tracking is simulated manually.</p>
+    </div>
+
+    <p id="trackingEmpty">Your orders will appear here after payment.</p>
+</section>
+
+<section class="container" id="history">
+    <h2>📋 Order History</h2>
+    <div id="orderHistory"></div>
+</section>
+
+<footer>
+    <h3>✦ NovaCart</h3>
+    <p>Smart Shopping | Virtual E-Commerce Project</p>
+    <p>Version 2.0</p>
+</footer>
+
+<script>
+
+// ================= PRODUCTS =================
+
+const products = [
+
+{ id:1,name:"Wireless Headphones",price:2499,category:"Electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" },
+
+{ id:2,name:"Smart Watch",price:3999,category:"Electronics",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" },
+
+{ id:3,name:"Gaming Mouse",price:1499,category:"Electronics",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500" },
+
+{ id:4,name:"Laptop",price:42999,category:"Electronics",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" },
+
+{ id:5,name:"Digital Camera",price:18999,category:"Electronics",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" },
+
+{ id:6,name:"Bluetooth Speaker",price:2999,category:"Electronics",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500" },
+
+{ id:7,name:"Smartphone",price:24999,category:"Electronics",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" },
+
+{ id:8,name:"Tablet",price:17999,category:"Electronics",image:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500" },
+
+{ id:9,name:"Running Shoes",price:3499,category:"Fashion",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" },
+
+{ id:10,name:"Leather Backpack",price:2199,category:"Fashion",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" },
+
+{ id:11,name:"Classic Sunglasses",price:1299,category:"Fashion",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500" },
+
+{ id:12,name:"Wrist Watch",price:4999,category:"Fashion",image:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" },
+
+{ id:13,name:"Casual T-Shirt",price:799,category:"Fashion",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" },
+
+{ id:14,name:"Denim Jacket",price:2799,category:"Fashion",image:"https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=500" },
+
+{ id:15,name:"Modern Table Lamp",price:1599,category:"Home",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500" },
+
+{ id:16,name:"Comfortable Sofa",price:24999,category:"Home",image:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" },
+
+{ id:17,name:"Coffee Maker",price:4999,category:"Home",image:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500" },
+
+{ id:18,name:"Wall Clock",price:999,category:"Home",image:"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=500" },
+
+{ id:19,name:"Gaming Keyboard",price:2999,category:"Gaming",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" },
+
+{ id:20,name:"Gaming Controller",price:3999,category:"Gaming",image:"https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=500" },
+
+{ id:21,name:"Gaming Headset",price:3499,category:"Gaming",image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=500" },
+
+{ id:22,name:"Gaming Monitor",price:15999,category:"Gaming",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500" },
+
+{ id:23,name:"Portable Power Bank",price:1499,category:"Accessories",image:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500" },
+
+{ id:24,name:"Wireless Earbuds",price:1999,category:"Accessories",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500" }
+
+];
+
+// ================= SETTINGS =================
+
+const LIMIT = 350000;
+const stages = [
+"Order Placed",
+"Order Confirmed",
+"Packed",
+"Shipped",
+"Out for Delivery",
+"Delivered"
+];
+
+let cart = {};
+let pendingOrder = null;
+let activeCategory = "All";
+
+let orders = JSON.parse(
+    localStorage.getItem("novaOrders") || "[]"
+);
+
+// ================= HELPERS =================
+
+function money(amount) {
+    return "₹" + amount.toLocaleString("en-IN");
+}
+
+function saveOrders() {
+    localStorage.setItem("novaOrders",JSON.stringify(orders));
+}
+
+// ================= CATEGORY FILTERS =================
+
+function showFilters() {
+    const categories = [
+        "All","Electronics","Fashion","Home","Gaming","Accessories"
+    ];
+
+    document.getElementById("filters").innerHTML =
+    categories.map(category => `
+        <button
+            class="${activeCategory === category ? "active" : ""}"
+            onclick="setCategory('${category}')">
+            ${category}
+        </button>
+    `).join("");
+}
+
+function setCategory(category) {
+    activeCategory = category;
+    showFilters();
+    renderProducts();
+}
+
+// ================= PRODUCTS =================
+
+function renderProducts() {
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filtered = products.filter(p =>
+        (activeCategory === "All" || p.category === activeCategory) &&
+        p.name.toLowerCase().includes(search)
+    );
+
+    const list = document.getElementById("productList");
+
+    if(filtered.length === 0) {
+        list.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    list.innerHTML = filtered.map(p => `
+        <div class="product">
+            <img src="${p.image}" alt="${p.name}"
+            onerror="this.src='https://placehold.co/400x250?text=Product'">
+
+            <p class="category">${p.category}</p>
+
+            <h3>${p.name}</h3>
+
+            <div class="price">${money(p.price)}</div>
+
+            <button onclick="addToCart(${p.id})">
+                Add to Cart
+            </button>
+        </div>
+    `).join("");
+}
+
+// ================= CART =================
+
+function cartTotal() {
+    return Object.entries(cart).reduce((sum,[id,qty]) => {
+        const p = products.find(item => item.id == id);
+        return sum + p.price * qty;
+    },0);
+}
+
+function addToCart(id) {
+    const p = products.find(item => item.id === id);
+
+    if(cartTotal() + p.price > LIMIT) {
+        alert("Maximum order limit is ₹3,50,000!");
+        return;
+    }
+
+    cart[id] = (cart[id] || 0) + 1;
+    showCart();
+}
+
+function changeQty(id,change) {
+    const newQty = (cart[id] || 0) + change;
+    const p = products.find(item => item.id == id);
+
+    if(newQty < 1) {
+        delete cart[id];
+    } else if(cartTotal() + p.price * change > LIMIT) {
+        alert("Maximum order limit is ₹3,50,000!");
+        return;
+    } else {
+        cart[id] = newQty;
+    }
+
+    showCart();
+}
+
+function removeItem(id) {
+    delete cart[id];
+    showCart();
+}
+
+function showCart() {
+    const box = document.getElementById("cartItems");
+
+    if(Object.keys(cart).length === 0) {
+        box.innerHTML = "Your cart is empty.";
+    } else {
+        box.innerHTML = Object.entries(cart).map(([id,qty]) => {
+            const p = products.find(item => item.id == id);
+
+            return `
+                <div class="cart-item">
+                    <div>
+                        <b>${p.name}</b><br>
+                        ${money(p.price)} × ${qty}
+                    </div>
+
+                    <div>
+                        <button onclick="changeQty(${id},-1)">−</button>
+                        ${qty}
+                        <button onclick="changeQty(${id},1)">+</button>
+                        <button style="background:#b91c1c"
+                        onclick="removeItem(${id})">Remove</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("total").innerText =
+        "Total: " + money(cartTotal());
+
+    document.getElementById("cartCount").innerText =
+        Object.values(cart).reduce((a,b) => a+b,0);
+
+    document.getElementById("cartMessage").innerText =
+        cartTotal() > LIMIT ? "Order limit exceeded!" : "";
+}
+
+// ================= CHECKOUT =================
+
+function checkout() {
+    const total = cartTotal();
+
+    const name = document.getElementById("customerName").value.trim();
+    const address = document.getElementById("customerAddress").value.trim();
+
+    if(total === 0) {
+        alert("Please add products to your cart!");
+        return;
+    }
+
+    if(total > LIMIT) {
+        alert("Maximum order value is ₹3,50,000!");
+        return;
+    }
+
+    if(!name || !address) {
+        alert("Please enter your name and delivery address.");
+        return;
+    }
+
+    pendingOrder = {
+        id: "NC" + Date.now(),
+        name: name,
+        address: address,
+        total: total,
+        items: {...cart},
+        date: new Date().toLocaleString("en-IN")
+    };
+
+    document.getElementById("payAmount").innerText =
+        "Amount: " + money(total);
+
+    document.getElementById("payOrder").innerText =
+        "Order ID: " + pendingOrder.id;
+
+    const qrText =
+        "NOVACART ONLY | PAYMENT | ORDER: " +
+        pendingOrder.id + " | AMOUNT: INR " + total;
+
+    document.getElementById("qrImage").src =
+        "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" +
+        encodeURIComponent(qrText);
+
+    document.getElementById("paymentMessage").innerText = "";
+
+    document.getElementById("payment").style.display = "block";
+
+    document.getElementById("payment").scrollIntoView();
+}
+
+// ================= VIRTUAL PAYMENT =================
+
+function confirmPayment() {
+    if(!pendingOrder) return;
+
+    pendingOrder.payment = "SIMULATED";
+    pendingOrder.status = stages[0];
+    pendingOrder.stage = 0;
+
+    orders.unshift(pendingOrder);
+
+    saveOrders();
+
+    document.getElementById("paymentMessage").innerText =
+        "✓ Payment successful! money transferred.";
+
+    cart = {};
+    pendingOrder = null;
+
+    showCart();
+    showHistory();
+    showTracking(orders[0]);
+
+    setTimeout(() => {
+        document.getElementById("payment").style.display = "none";
+        document.getElementById("tracking").scrollIntoView();
+    },1800);
+}
+
+function cancelPayment() {
+    if(!pendingOrder) return;
+
+    pendingOrder = null;
+
+    document.getElementById("payment").style.display = "none";
+
+    alert("Checkout cancelled. Your cart is unchanged.");
+}
+
+// ================= TRACKING =================
+
+function showTracking(order) {
+    if(!order) return;
+
+    document.getElementById("trackingBox").style.display = "block";
+    document.getElementById("trackingEmpty").style.display = "none";
+
+    document.getElementById("trackingTitle").innerText =
+        "Order: " + order.id;
+
+    document.getElementById("trackingId").innerText =
+        "Customer: " + order.name + " | Amount: " + money(order.total);
+
+    document.getElementById("currentStatus").innerText =
+        "Status: " + stages[order.stage];
+
+    document.getElementById("steps").innerHTML =
+        stages.map((s,i) => `
+            <div class="step ${i <= order.stage ? "done" : ""}">
+                ${i <= order.stage ? "✓" : "○"} ${s}
+            </div>
+        `).join("");
+
+    document.getElementById("advanceBtn").disabled =
+        order.stage === stages.length - 1;
+}
+
+function advanceTracking() {
+    const order = orders[0];
+
+    if(!order || order.stage >= stages.length - 1) return;
+
+    order.stage++;
+    order.status = stages[order.stage];
+
+    saveOrders();
+    showTracking(order);
+    showHistory();
+}
+
+// ================= ORDER HISTORY =================
+
+function showHistory() {
+    const box = document.getElementById("orderHistory");
+
+    if(orders.length === 0) {
+        box.innerHTML = "<p>No orders yet.</p>";
+        return;
+    }
+
+    box.innerHTML = orders.map(o => `
+        <div class="order-card">
+            <b>Order ID: ${o.id}</b>
+
+            <p>Customer: ${o.name}</p>
+            <p>Amount: ${money(o.total)}</p>
+            <p>Payment: ${o.payment}</p>
+            <p class="status">Status: ${o.status}</p>
+            <p class="small">Date: ${o.date}</p>
+
+            <button onclick="showTrackingById('${o.id}')">
+                Track Order
+            </button>
+        </div>
+    `).join("");
+}
+
+function showTrackingById(id) {
+    const order = orders.find(o => o.id === id);
+
+    if(!order) return;
+
+    showTracking(order);
+    document.getElementById("tracking").scrollIntoView();
+}
+
+// ================= START WEBSITE =================
+
+showFilters();
+renderProducts();
+showCart();
+showHistory();
+
+if(orders.length > 0) {
+    showTracking(orders[0]);
+}
+
+</script>
+
+</body>
+</html>
